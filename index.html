@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="すうじ" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>すうじ</title>
+  </head>
+  <body>
+    <main id="app">
+      <section class="screen screen-menu is-active" id="menu-screen" aria-label="モードせんたく">
+        <nav class="mode-buttons">
+          <button class="mode-button" data-screen="increase-screen">すうじの<br />ふえかた</button>
+          <button class="mode-button" data-screen="order-screen">すうじの<br />ならびかた</button>
+          <button class="mode-button" data-screen="test-screen">てすと</button>
+        </nav>
+      </section>
+
+      <section class="screen" id="increase-screen" aria-label="すうじのふえかた">
+        <header class="screen-header">
+          <button class="back-button" data-back>もどる</button>
+          <h1>すうじのふえかた</h1>
+        </header>
+        <div class="increase-layout">
+          <div class="number-side">
+            <div class="number-stage" id="number-stage">
+              <div class="question-bubble" id="question-bubble">このつぎはどこがふえるかな？</div>
+              <div class="changed-bubble" id="changed-bubble">ここが1ふえたね！</div>
+              <div class="place-grid" id="place-grid" aria-live="polite"></div>
+            </div>
+            <div class="apple-stage" id="apple-stage" aria-label="りんご 0こ"></div>
+          </div>
+          <div class="increase-actions">
+            <button id="add-one">1ふやす</button>
+            <button id="add-ten">10ふやす</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="order-screen" aria-label="すうじのならびかた">
+        <header class="screen-header">
+          <button class="back-button" data-back>もどる</button>
+          <h1>すうじのならびかた</h1>
+        </header>
+        <div class="order-wrap">
+          <div class="number-table" id="number-table" tabindex="0"></div>
+          <button class="down-button" id="down-button" aria-label="1ぎょうしたへ">↓</button>
+        </div>
+      </section>
+
+      <section class="screen" id="test-screen" aria-label="てすと">
+        <header class="screen-header">
+          <button class="back-button" data-back>もどる</button>
+          <h1>てすと</h1>
+        </header>
+        <div class="test-layout">
+          <div class="problem-area">
+            <div class="problem" id="problem"></div>
+            <div class="answer" id="answer" aria-live="polite"></div>
+          </div>
+          <div class="test-actions">
+            <button id="show-answer">こたえをみる</button>
+            <button id="next-problem">つぎのもんだい</button>
+            <button id="hard-problem">むつかしいもんだい</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
