@@ -6,10 +6,13 @@ const changedBubble = document.querySelector('#changed-bubble');
 const appleStage = document.querySelector('#apple-stage');
 const addOneButton = document.querySelector('#add-one');
 const addTenButton = document.querySelector('#add-ten');
+const resetCountButton = document.querySelector('#reset-count');
 const numberTable = document.querySelector('#number-table');
 const downButton = document.querySelector('#down-button');
 const problemElement = document.querySelector('#problem');
 const answerElement = document.querySelector('#answer');
+const readingProblemElement = document.querySelector('#reading-problem');
+const readingAnswerElement = document.querySelector('#reading-answer');
 
 let count = 0;
 let changedPlace = null;
@@ -17,13 +20,17 @@ let bubbleTimer = null;
 let testStart = 0;
 let nextKind = 'carry';
 let previousProblem = null;
+let readingProblem = null;
+let previousReadingProblem = null;
 
 const hardStarts = [109, 129, 199, 229, 309, 399];
+const readingProblems = [109, 119, 190, 209, 219, 290, 309, 319, 390, 909, 919, 990];
 
 function showScreen(id) {
   screens.forEach((screen) => screen.classList.toggle('is-active', screen.id === id));
   if (id === 'order-screen') numberTable.scrollTop = 0;
   if (id === 'test-screen') makeNormalProblem();
+  if (id === 'reading-test-screen') makeReadingProblem();
 }
 
 document.querySelectorAll('[data-screen]').forEach((button) => {
@@ -143,6 +150,15 @@ function updateCount(amount) {
 
 addOneButton.addEventListener('click', () => updateCount(1));
 addTenButton.addEventListener('click', () => updateCount(10));
+resetCountButton.addEventListener('click', () => {
+  window.clearTimeout(bubbleTimer);
+  count = 0;
+  changedPlace = null;
+  renderNumber();
+  renderApples();
+  addOneButton.disabled = false;
+  addTenButton.disabled = false;
+});
 window.addEventListener('resize', renderNumber);
 
 function buildNumberTable() {
@@ -201,6 +217,42 @@ document.querySelector('#show-answer').addEventListener('click', () => {
 
 document.querySelector('#next-problem').addEventListener('click', makeNormalProblem);
 document.querySelector('#hard-problem').addEventListener('click', () => setProblem(pickDifferent(hardStarts)));
+
+function renderReadingAnswer() {
+  const digits = String(readingProblem).split('');
+  readingAnswerElement.replaceChildren();
+  const readingGrid = document.createElement('div');
+  readingGrid.className = 'reading-answer-grid';
+  digits.forEach((digitCharacter, index) => {
+    const place = digits.length - index - 1;
+    const item = document.createElement('div');
+    item.className = 'reading-answer-item';
+    const digit = document.createElement('div');
+    digit.className = 'reading-answer-digit';
+    digit.textContent = digitCharacter;
+    const reading = document.createElement('div');
+    reading.className = 'reading-answer-reading';
+    reading.textContent = digitReading(Number(digitCharacter), place, readingProblem);
+    item.append(digit, reading);
+    readingGrid.append(item);
+  });
+  readingAnswerElement.append(readingGrid);
+}
+
+function setReadingProblem(number) {
+  readingProblem = number;
+  previousReadingProblem = number;
+  readingProblemElement.textContent = String(number);
+  readingAnswerElement.replaceChildren();
+}
+
+function makeReadingProblem() {
+  const available = readingProblems.filter((value) => value !== previousReadingProblem);
+  setReadingProblem(randomFrom(available.length ? available : readingProblems));
+}
+
+document.querySelector('#show-reading-answer').addEventListener('click', renderReadingAnswer);
+document.querySelector('#next-reading-problem').addEventListener('click', makeReadingProblem);
 
 buildNumberTable();
 renderNumber();

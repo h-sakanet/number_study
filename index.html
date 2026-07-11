@@ -19,6 +19,7 @@
         <nav class="mode-buttons">
           <button class="mode-button" data-screen="increase-screen">すうじの<br />ふえかた</button>
           <button class="mode-button" data-screen="order-screen">すうじの<br />ならびかた</button>
+          <button class="mode-button" data-screen="reading-test-screen">よみかた<br />てすと</button>
           <button class="mode-button" data-screen="test-screen">てすと</button>
         </nav>
       </section>
@@ -38,8 +39,11 @@
             <div class="apple-stage" id="apple-stage" aria-label="りんご 0こ"></div>
           </div>
           <div class="increase-actions">
-            <button id="add-one">1ふやす</button>
-            <button id="add-ten">10ふやす</button>
+            <div class="increase-step-buttons">
+              <button id="add-one">1ふやす</button>
+              <button id="add-ten">10ふやす</button>
+            </div>
+            <button class="reset-button" id="reset-count">0にリセット</button>
           </div>
         </div>
       </section>
@@ -52,6 +56,23 @@
         <div class="order-wrap">
           <div class="number-table" id="number-table" tabindex="0"></div>
           <button class="down-button" id="down-button" aria-label="1ぎょうしたへ">↓</button>
+        </div>
+      </section>
+
+      <section class="screen" id="reading-test-screen" aria-label="よみかたてすと">
+        <header class="screen-header">
+          <button class="back-button" data-back>もどる</button>
+          <h1>よみかた てすと</h1>
+        </header>
+        <div class="reading-test-layout">
+          <div class="reading-problem-area">
+            <div class="reading-problem" id="reading-problem"></div>
+            <div class="reading-answer" id="reading-answer" aria-live="polite"></div>
+          </div>
+          <div class="test-actions">
+            <button id="show-reading-answer">こたえをみる</button>
+            <button id="next-reading-problem">つぎのもんだい</button>
+          </div>
         </div>
       </section>
 
